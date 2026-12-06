@@ -5,135 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1a0033">
 <title>AnimeAlert</title>
-<link rel="manifest" href="/animealert/manifest.json">
-<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-512.png">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body {
-    background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #4a0080 100%);
-    color: #fff; min-height: 100vh;
-  }
-  header {
-    background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
-    padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #ff4081;
-    flex-wrap: wrap; gap: 10px;
-  }
-  .logo { font-size: 22px; font-weight: bold; background: linear-gradient(90deg, #ff4081, #7c4dff);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  body { background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #4a0080 100%); color: #fff; min-height: 100vh; }
+  header { background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #ff4081; flex-wrap: wrap; gap: 10px; }
+  .logo { font-size: 22px; font-weight: bold; background: linear-gradient(90deg, #ff4081, #7c4dff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .logo::before { content: "🎌 "; -webkit-text-fill-color: initial; }
   nav { display: flex; gap: 5px; flex-wrap: wrap; }
-  nav button {
-    background: transparent; color: #fff; border: 2px solid #ff4081;
-    padding: 6px 12px; border-radius: 20px; cursor: pointer;
-    transition: all 0.3s; font-weight: 600; font-size: 12px;
-  }
+  nav button { background: transparent; color: #fff; border: 2px solid #ff4081; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 12px; }
   nav button.active { background: #ff4081; }
-  .search-box {
-    display: flex; align-items: center; background: rgba(255,255,255,0.1);
-    border-radius: 20px; padding: 4px 12px; width: 100%; order: 3;
-  }
-  .search-box input {
-    background: transparent; border: none; color: #fff; padding: 6px;
-    outline: none; width: 100%; font-size: 14px;
-  }
-  .notif-banner {
-    background: linear-gradient(90deg, #ff4081, #7c4dff); padding: 12px;
-    text-align: center; cursor: pointer; font-weight: 600; font-size: 14px;
-  }
+  .search-box { display: flex; align-items: center; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 4px 12px; width: 100%; order: 3; }
+  .search-box input { background: transparent; border: none; color: #fff; padding: 6px; outline: none; width: 100%; font-size: 14px; }
+  .notif-banner { background: linear-gradient(90deg, #ff4081, #7c4dff); padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; }
   .notif-banner.hidden { display: none; }
-  .filters {
-    display: flex; justify-content: center; gap: 8px; padding: 12px; flex-wrap: wrap;
-  }
-  .filter-btn {
-    background: rgba(255,255,255,0.1); color: #fff; border: none;
-    padding: 7px 14px; border-radius: 18px; cursor: pointer; font-size: 12px;
-  }
+  .filters { display: flex; justify-content: center; gap: 8px; padding: 12px; flex-wrap: wrap; }
+  .filter-btn { background: rgba(255,255,255,0.1); color: #fff; border: none; padding: 7px 14px; border-radius: 18px; cursor: pointer; font-size: 12px; }
   .filter-btn.active { background: #ff4081; }
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 12px; padding: 15px;
-  }
-  .card {
-    background: rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.1); cursor: pointer; position: relative;
-  }
-  .card-img {
-    width: 100%; aspect-ratio: 2/3; background-size: cover; background-position: center;
-    position: relative; background-color: #2d0052;
-  }
-  .badge {
-    position: absolute; top: 6px; left: 6px; padding: 3px 8px;
-    border-radius: 10px; font-size: 10px; font-weight: bold;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 15px; }
+  .card { background: rgba(255,255,255,0.05); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; position: relative; }
+  .card-img { width: 100%; aspect-ratio: 2/3; background-size: cover; background-position: center; position: relative; background-color: #2d0052; }
+  .badge { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; }
   .badge.new { background: #ff4081; }
   .badge.soon { background: #ffc107; color: #000; }
   .badge.out { background: #4caf50; }
-  .fav-btn {
-    position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.6);
-    border: none; width: 32px; height: 32px; border-radius: 50%;
-    font-size: 16px; cursor: pointer;
-  }
+  .fav-btn { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.6); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
   .fav-btn.active { background: #ff4081; }
-  .platform-badge {
-    position: absolute; bottom: 6px; left: 6px; right: 6px;
-    padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: bold;
-    text-align: center;
-  }
-  .score {
-    position: absolute; top: 6px; right: 44px; background: rgba(0,0,0,0.7);
-    padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: bold; color: #ffc107;
-  }
+  .platform-badge { position: absolute; bottom: 6px; left: 6px; right: 6px; padding: 4px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; text-align: center; }
+  .score { position: absolute; top: 6px; right: 44px; background: rgba(0,0,0,0.7); padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: bold; color: #ffc107; }
   .card-body { padding: 8px; }
   .card-body h3 { margin-bottom: 4px; font-size: 13px; line-height: 1.2; }
   .card-body .genre { font-size: 10px; color: #ff4081; margin-bottom: 4px; }
   .card-body .date { font-size: 10px; opacity: 0.7; }
-  .modal {
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center;
-    padding: 15px;
-  }
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
   .modal.show { display: flex; }
-  .modal-content {
-    background: linear-gradient(135deg, #2d0052, #1a0033); border-radius: 15px;
-    max-width: 600px; width: 100%; padding: 20px; position: relative;
-    border: 2px solid #ff4081; max-height: 90vh; overflow-y: auto;
-  }
-  .modal-close {
-    position: absolute; top: 10px; right: 10px; background: #ff4081;
-    border: none; width: 32px; height: 32px; border-radius: 50%;
-    color: #fff; font-size: 16px; cursor: pointer; z-index: 10;
-  }
+  .modal-content { background: linear-gradient(135deg, #2d0052, #1a0033); border-radius: 15px; max-width: 600px; width: 100%; padding: 20px; position: relative; border: 2px solid #ff4081; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 10px; right: 10px; background: #ff4081; border: none; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-size: 16px; cursor: pointer; z-index: 10; }
   .modal h2 { margin-bottom: 12px; color: #ff4081; padding-right: 40px; font-size: 20px; }
   .modal p { margin-bottom: 8px; line-height: 1.5; font-size: 14px; }
   .modal-img { width: 100%; max-height: 250px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
   .platforms-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .platform-chip {
-    padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: bold;
-    text-decoration: none; color: #fff;
-  }
+  .platform-chip { padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; text-decoration: none; color: #fff; }
   .loader { text-align: center; padding: 40px; grid-column: 1/-1; }
-  .spinner {
-    border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #ff4081;
-    border-radius: 50%; width: 40px; height: 40px;
-    animation: spin 1s linear infinite; margin: 0 auto 15px;
-  }
+  .spinner { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #ff4081; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .toast-container {
-    position: fixed; top: 70px; right: 10px; left: 10px; z-index: 2000;
-    display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
-  }
-  .toast {
-    background: linear-gradient(135deg, #ff4081, #7c4dff); padding: 12px 18px;
-    border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-    animation: slideIn 0.4s ease; font-size: 13px; max-width: 90%;
-  }
+  .toast-container { position: fixed; top: 70px; right: 10px; left: 10px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .toast { background: linear-gradient(135deg, #ff4081, #7c4dff); padding: 12px 18px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); animation: slideIn 0.4s ease; font-size: 13px; max-width: 90%; }
   @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
   .empty { text-align: center; padding: 40px; opacity: 0.6; grid-column: 1/-1; font-size: 14px; }
-  .stats {
-    display: flex; justify-content: space-around; padding: 10px;
-    background: rgba(0,0,0,0.2); font-size: 12px;
-  }
+  .stats { display: flex; justify-content: space-around; padding: 10px; background: rgba(0,0,0,0.2); font-size: 12px; }
   .stats span { color: #ff4081; font-weight: bold; }
   footer { text-align: center; padding: 20px; opacity: 0.5; font-size: 11px; }
   footer a { color: #ff4081; }
@@ -175,7 +96,7 @@
 </div>
 
 <div id="grid" class="grid">
-  <div class="loader"><div class="spinner"></div><p>Chargement...</p></div>
+  <div class="loader"><div class="spinner"></div><p>Chargement des animés...</p></div>
 </div>
 
 <div id="modal" class="modal">
@@ -191,6 +112,251 @@
   <p>© 2026 AnimeAlert — <a href="https://jikan.moe" target="_blank">Jikan API</a></p>
 </footer>
 
-<script src="app.js"></script>
+<script>
+const PLATFORMS = {
+  'Crunchyroll': { color: '#f47521', icon: '🟠' },
+  'Netflix': { color: '#e50914', icon: '🔴' },
+  'Amazon Prime Video': { color: '#00a8e1', icon: '🔵' },
+  'Prime Video': { color: '#00a8e1', icon: '🔵' },
+  'Disney Plus': { color: '#113ccf', icon: '🔷' },
+  'HIDIVE': { color: '#00b3a4', icon: '🟢' },
+  'Hulu': { color: '#1ce783', icon: '💚' },
+  'ADN': { color: '#7b2d8e', icon: '🟣' },
+  'Wakanim': { color: '#ff0033', icon: '🔴' },
+  'Funimation': { color: '#5b0bb5', icon: '🟪' }
+};
+
+let allAnimes = [];
+let favorites = JSON.parse(localStorage.getItem('animeFavorites') || '[]');
+let currentFilter = 'now';
+let currentGenre = 'all';
+let searchQuery = '';
+let notified = JSON.parse(localStorage.getItem('animeNotified') || '{}');
+
+async function fetchAnimes(type) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '<div class="loader"><div class="spinner"></div><p>Chargement des animés...</p></div>';
+  try {
+    let url = '';
+    if (type === 'now') url = 'https://api.jikan.moe/v4/seasons/now?limit=24';
+    else if (type === 'upcoming') url = 'https://api.jikan.moe/v4/seasons/upcoming?limit=24';
+    else if (type === 'top') url = 'https://api.jikan.moe/v4/top/anime?limit=24&filter=airing';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    allAnimes = data.data.map(a => ({
+      id: a.mal_id, title: a.title,
+      image: a.images.jpg.large_image_url || a.images.jpg.image_url,
+      synopsis: a.synopsis || 'Pas de description.',
+      genres: a.genres.map(g => g.name).join(', ') || 'N/A',
+      genreList: a.genres.map(g => g.name),
+      score: a.score, episodes: a.episodes || '?',
+      status: a.status, aired: a.aired?.string || 'Inconnue',
+      startDate: a.aired?.from, streaming: a.streaming || [], type: a.type
+    }));
+    render();
+    checkReleases();
+  } catch (err) {
+    console.error(err);
+    grid.innerHTML = '<div class="empty">⚠️ Erreur de connexion à l\'API Jikan<br><br><button onclick="fetchAnimes(\''+type+'\')" style="padding:10px 20px;background:#ff4081;border:none;color:#fff;border-radius:20px;cursor:pointer;">Réessayer</button></div>';
+  }
+}
+
+function checkReleases() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  favorites.forEach(favId => {
+    const anime = allAnimes.find(a => a.id === favId);
+    if (!anime || !anime.startDate) return;
+    const release = new Date(anime.startDate); release.setHours(0,0,0,0);
+    const diffDays = Math.floor((release - today) / (1000*60*60*24));
+    if (diffDays === 0 && !notified[anime.id]) {
+      showToast(`🎉 "${anime.title}" sort AUJOURD'HUI !`);
+      sendBrowserNotif(`🎉 ${anime.title} est sorti !`);
+      notified[anime.id] = true;
+    } else if (diffDays === 1 && !notified[anime.id + '_tomorrow']) {
+      showToast(`⏰ "${anime.title}" sort DEMAIN !`);
+      sendBrowserNotif(`⏰ ${anime.title} sort demain !`);
+      notified[anime.id + '_tomorrow'] = true;
+    } else if (diffDays === 7 && !notified[anime.id + '_week']) {
+      showToast(`📅 "${anime.title}" dans 1 semaine !`);
+      notified[anime.id + '_week'] = true;
+    }
+  });
+  localStorage.setItem('animeNotified', JSON.stringify(notified));
+  updateStats();
+}
+
+function sendBrowserNotif(title) {
+  if ('Notification' in window && Notification.permission === 'granted') {
+    new Notification(title);
+  }
+}
+
+function enableNotifs() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(p => {
+      document.getElementById('notifBanner').classList.add('hidden');
+      if (p === 'granted') showToast('✅ Notifications activées !');
+    });
+  }
+}
+
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 5000);
+}
+
+function toggleFav(id, e) {
+  if (e) e.stopPropagation();
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);
+    showToast('Retiré des favoris');
+  } else {
+    favorites.push(id);
+    showToast('❤️ Ajouté aux favoris !');
+  }
+  localStorage.setItem('animeFavorites', JSON.stringify(favorites));
+  render();
+  updateStats();
+}
+
+function getStatusInfo(anime) {
+  if (!anime.startDate) return { label: anime.status || '?', cls: 'soon' };
+  const today = new Date(); today.setHours(0,0,0,0);
+  const rel = new Date(anime.startDate); rel.setHours(0,0,0,0);
+  const diff = Math.floor((rel - today) / (1000*60*60*24));
+  if (anime.status === 'Currently Airing') return { label: 'En cours', cls: 'new' };
+  if (anime.status === 'Finished Airing') return { label: 'Terminé', cls: 'out' };
+  if (diff <= 7 && diff >= 0) return { label: 'Bientôt', cls: 'new' };
+  return { label: 'À venir', cls: 'soon' };
+}
+
+function getMainPlatform(streaming) {
+  if (!streaming || streaming.length === 0) return null;
+  const priority = ['Crunchyroll', 'Netflix', 'Amazon Prime Video', 'Disney Plus', 'HIDIVE', 'ADN'];
+  for (const p of priority) {
+    const found = streaming.find(s => s.name.includes(p));
+    if (found) return found;
+  }
+  return streaming[0];
+}
+
+function getPlatformStyle(name) {
+  for (const key in PLATFORMS) {
+    if (name.includes(key)) return PLATFORMS[key];
+  }
+  return { color: '#666', icon: '📺' };
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  let list = [...allAnimes];
+  if (currentFilter === 'fav') {
+    list = list.filter(a => favorites.includes(a.id));
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="empty">❤️ Aucun favori<br>Ajoute des animés !</div>';
+      return;
+    }
+  }
+  if (currentGenre !== 'all') list = list.filter(a => a.genreList.includes(currentGenre));
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(a => a.title.toLowerCase().includes(q));
+  }
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty">Aucun résultat</div>';
+    return;
+  }
+  grid.innerHTML = list.map(a => {
+    const s = getStatusInfo(a);
+    const isFav = favorites.includes(a.id);
+    const platform = getMainPlatform(a.streaming);
+    const platStyle = platform ? getPlatformStyle(platform.name) : null;
+    return `
+      <div class="card" onclick="openModal(${a.id})">
+        <div class="card-img" style="background-image:url('${a.image}')">
+          <span class="badge ${s.cls}">${s.label}</span>
+          ${a.score ? `<span class="score">⭐ ${a.score}</span>` : ''}
+          <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(${a.id}, event)">${isFav?'❤️':'🤍'}</button>
+          ${platform ? `<div class="platform-badge" style="background:${platStyle.color};color:#fff;">${platStyle.icon} ${platform.name}</div>` : ''}
+        </div>
+        <div class="card-body">
+          <h3>${a.title}</h3>
+          <div class="genre">${a.genres.substring(0, 35)}${a.genres.length > 35 ? '...' : ''}</div>
+          <div class="date">📅 ${a.aired}</div>
+        </div>
+      </div>`;
+  }).join('');
+  updateStats();
+}
+
+function openModal(id) {
+  const a = allAnimes.find(x => x.id === id);
+  if (!a) return;
+  const s = getStatusInfo(a);
+  const isFav = favorites.includes(a.id);
+  const platformsHtml = a.streaming && a.streaming.length > 0 ? `
+    <div class="platforms-list">
+      ${a.streaming.map(p => {
+        const style = getPlatformStyle(p.name);
+        return `<a href="${p.url}" target="_blank" class="platform-chip" style="background:${style.color};">${style.icon} ${p.name}</a>`;
+      }).join('')}
+    </div>` : '<p style="opacity:0.6;">📺 Aucune plateforme renseignée</p>';
+  document.getElementById('modalBody').innerHTML = `
+    <img src="${a.image}" class="modal-img" alt="${a.title}">
+    <h2>${a.title}</h2>
+    <p><strong>🎭 Genres :</strong> ${a.genres}</p>
+    <p><strong>📅 Sortie :</strong> ${a.aired} <span class="badge ${s.cls}" style="display:inline-block;margin-left:8px;">${s.label}</span></p>
+    <p><strong>🎬 Épisodes :</strong> ${a.episodes}</p>
+    ${a.score ? `<p><strong>⭐ Note :</strong> ${a.score}/10</p>` : ''}
+    <p style="margin-top:12px;"><strong>Synopsis :</strong></p>
+    <p>${a.synopsis}</p>
+    <div style="margin-top:15px;"><strong>📺 Plateformes :</strong>${platformsHtml}</div>
+    <button onclick="toggleFav(${a.id}, event); openModal(${a.id});" style="margin-top:15px;background:${isFav?'#ff4081':'transparent'};color:#fff;border:2px solid #ff4081;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:600;">
+      ${isFav?'❤️ Retirer':'🤍 Ajouter aux favoris'}
+    </button>
+  `;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+function updateStats() {
+  document.getElementById('totalCount').textContent = allAnimes.length;
+  document.getElementById('favCount').textContent = favorites.length;
+  document.getElementById('notifCount').textContent = Object.keys(notified).length;
+}
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentFilter = b.dataset.filter;
+    if (['now', 'upcoming', 'top'].includes(currentFilter)) fetchAnimes(currentFilter);
+    else render();
+  };
+});
+document.querySelectorAll('.filter-btn').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentGenre = b.dataset.genre;
+    render();
+  };
+});
+document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; render(); });
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+
+if ('Notification' in window && Notification.permission === 'default') {
+  document.getElementById('notifBanner').classList.remove('hidden');
+}
+
+fetchAnimes('now');
+setInterval(checkReleases, 3600000);
+</script>
 </body>
 </html>
